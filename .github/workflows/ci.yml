@@ -47,8 +47,13 @@ jobs:
       - run: npm install --global .
       - run: node scripts/check-schedule.mjs
 
+  # Intel and AMD, then ARM: a Mac with an Apple chip, or an ARM server.
   container:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v5
       - run: docker build --tag tool .
