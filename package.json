@@ -1,6 +1,6 @@
 {
   "name": "@tracepass/dpp-registry-tool",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Registers your battery passports from TracePass in the EU DPP Registry, with your own Registry key, which never leaves your computer.",
   "keywords": ["digital-product-passport", "dpp", "dpp-registry", "battery-passport", "espr", "eu-regulation", "tracepass"],
   "license": "Apache-2.0",
