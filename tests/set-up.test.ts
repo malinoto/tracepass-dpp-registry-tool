@@ -104,16 +104,39 @@ describe("init", () => {
 });
 
 describe("new-key", () => {
+  it("can move to another service account, for example one with the right roles", async () => {
+    await world.setUp();
+    world.answers = [
+      [
+        "Client ID",
+        async () => {
+          world.registry.addServiceAccount("client-sa-other", await world.newestPublicKey());
+          return "client-sa-other";
+        },
+      ],
+      ["expiry date", EXPIRES_ON],
+    ];
+    expect(await world.run("new-key")).toBe(0);
+    expect(await world.run("check")).toBe(0);
+    expect(world.lines).toContain("Client ID: client-sa-other");
+  });
+
   it("replaces the key only after the Registry accepted the new one", async () => {
     await world.setUp();
     const before = await world.files();
-    world.answers = [["expiry date", EXPIRES_ON]];
+    world.answers = [
+      ["Client ID", ""],
+      ["expiry date", EXPIRES_ON],
+    ];
     // The new key is not on the website yet: the old one stays in use.
     expect(await world.run("new-key")).toBe(1);
     expect(await world.run("check")).toBe(0);
 
     world.registry.addServiceAccount(CLIENT_ID, await world.newestPublicKey());
-    world.answers = [["expiry date", EXPIRES_ON]];
+    world.answers = [
+      ["Client ID", ""],
+      ["expiry date", EXPIRES_ON],
+    ];
     world.lines.length = 0;
     expect(await world.run("new-key")).toBe(0);
     expect(world.lines.join("\n")).toContain("revoke the old key");

@@ -118,15 +118,18 @@ async function saveSecretsIfWanted(session: Session): Promise<void> {
 async function finishKey(session: Session, settings: Settings, newKey: NewKey): Promise<void> {
   const { terminal } = session.world;
   explainWebsite(session, settings, newKey);
-  const clientId =
-    settings.clientId ??
-    (await askUntil(
-      () => terminal.ask("Client ID (you can also stop here and run the command again later):"),
-      (answer) => answer.length > 0 && !/\s/.test(answer),
-      () => {
-        terminal.say("Paste the Client ID the Registry shows for the service account.");
-      },
-    ));
+  const known = settings.clientId ?? "";
+  const hint = known
+    ? `press Enter to keep ${known}`
+    : "you can also stop here and run the command again later";
+  const typed = await askUntil(
+    () => terminal.ask(`Client ID (${hint}):`),
+    (answer) => (answer !== "" || known !== "") && !/\s/.test(answer),
+    () => {
+      terminal.say("Paste the Client ID the Registry shows for the service account.");
+    },
+  );
+  const clientId = typed === "" ? known : typed;
   const expiresOn = await askExpiry(session);
   const registry = await session.registry(clientId, newKey.file);
   try {

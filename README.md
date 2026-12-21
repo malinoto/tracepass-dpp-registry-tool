@@ -52,8 +52,8 @@ tracepass-dpp-registry-tool init
 
 ## Use it
 
-In TracePass, open a published battery passport and choose *Approve for registration*, or select
-several in the list. Then:
+In TracePass, select published battery passports in the list and choose *Approve for automatic
+registration*, or open one and choose *Approve* in its *EU DPP Registry* panel. Then:
 
 ```sh
 tracepass-dpp-registry-tool run               # one round
@@ -123,7 +123,7 @@ tries it, and only then starts using it. Afterwards revoke the old key on the Re
 | Message | What to do |
 |---|---|
 | The Registry does not accept your key | Check the Client ID, that you uploaded this key's public file, and that the key is not expired or revoked. |
-| The Registry does not let this service account do this | Check that your organisation is verified and that the account has the three roles. Roles cannot be added later: create a new service account. |
+| The Registry does not let this service account do this | Check that your organisation is verified and that the account has the three roles. Roles cannot be added later: create a new service account, then use `new-key` and enter its Client ID. |
 | TracePass does not accept your API key | Create a new one on the *Developer* page. |
 | Left out: passport … | TracePass found something the Registry would refuse. The reason follows. |
 | The Registry is still deciding | Nothing. The next run continues. |
