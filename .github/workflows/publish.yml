@@ -1,0 +1,45 @@
+# A `vX.Y.Z` tag publishes the npm package, with proof of where it was built, and the container
+# image. npm accepts this workflow as a trusted publisher, so no token is stored anywhere.
+name: Publish
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: read
+
+jobs:
+  npm:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: The tag matches the package version
+        run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+      - run: npm ci
+      - run: npm run check
+      # The first version is published by hand, because npm accepts a trusted publisher only
+      # for a package that exists.
+      - run: npm view "$(node -p "const p=require('./package.json');p.name+'@'+p.version")" version || npm publish
+
+  container:
+    needs: npm
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v5
+      - run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+      - name: Build and push
+        run: |
+          image="ghcr.io/$GITHUB_REPOSITORY"
+          docker build --tag "$image:${GITHUB_REF_NAME#v}" --tag "$image:latest" .
+          docker push --all-tags "$image"

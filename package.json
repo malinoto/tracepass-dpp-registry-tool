@@ -1,0 +1,43 @@
+{
+  "name": "@tracepass/dpp-registry-tool",
+  "version": "0.1.0",
+  "description": "Registers your battery passports from TracePass in the EU DPP Registry, with your own Registry key, which never leaves your computer.",
+  "keywords": ["digital-product-passport", "dpp", "dpp-registry", "battery-passport", "espr", "eu-regulation", "tracepass"],
+  "license": "Apache-2.0",
+  "author": "TracePass LTD (https://tracepass.eu)",
+  "homepage": "https://github.com/malinoto/tracepass-dpp-registry-tool#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/malinoto/tracepass-dpp-registry-tool.git"
+  },
+  "bugs": "https://github.com/malinoto/tracepass-dpp-registry-tool/issues",
+  "type": "module",
+  "bin": { "tracepass-dpp-registry-tool": "dist/bin.js" },
+  "files": ["dist", "README.md", "LICENSE"],
+  "publishConfig": { "access": "public", "provenance": true },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write \"**/*.{ts,mjs}\"",
+    "format:check": "prettier --check \"**/*.{ts,mjs}\"",
+    "check": "npm run lint && npm run format:check && npm run typecheck && npm test && npm run build",
+    "prepack": "npm run build",
+    "prepare": "node -e \"import('node:fs').then(({existsSync})=>existsSync('node_modules/@tracepass/code-standard/git-hooks/install.mjs')&&import(process.cwd()+'/node_modules/@tracepass/code-standard/git-hooks/install.mjs'))\""
+  },
+  "dependencies": { "zod": "^4.0.0" },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@tracepass/code-standard": "^3.0.0",
+    "@types/node": "^22.0.0",
+    "eslint": "^9.39.5",
+    "jose": "^6.0.0",
+    "prettier": "^3.9.10",
+    "typescript": "^5.6.3",
+    "typescript-eslint": "^8.72.1",
+    "vitest": "^4.1.12"
+  },
+  "prettier": "@tracepass/code-standard/prettier",
+  "engines": { "node": ">=22" }
+}

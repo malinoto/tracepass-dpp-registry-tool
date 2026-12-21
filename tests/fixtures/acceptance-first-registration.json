@@ -1,0 +1,97 @@
+{
+  "productGroups": [
+    {
+      "code": "BATTERIES",
+      "label": "Batteries",
+      "productSubGroups": [
+        {
+          "code": "EVB",
+          "label": "Electric vehicle batteries"
+        },
+        {
+          "code": "IND",
+          "label": "Industrial batteries"
+        },
+        {
+          "code": "LMT",
+          "label": "Light means of transport batteries"
+        }
+      ]
+    }
+  ],
+  "accepted": {
+    "taskId": "00000000-0000-4000-8000-000000000002",
+    "submittedAt": "2026-12-21T11:35:56.691192589Z",
+    "taskType": "DPP_REGISTRATION",
+    "correlationId": "00000000-0000-4000-8000-000000000001",
+    "estimatedPeriodCompletionTime": "PT24.760640393S",
+    "updatedAt": null
+  },
+  "items": {
+    "page": 0,
+    "size": 100,
+    "totalElements": 1,
+    "content": [
+      {
+        "taskType": "DPP_REGISTRATION",
+        "taskId": "00000000-0000-4000-8000-000000000002",
+        "taskItemIndex": 0,
+        "outcomeMessage": {
+          "code": "ITEM_COMPLIANT",
+          "message": "Item passed validation."
+        },
+        "outcomeDetails": [],
+        "specificTaskItemData": {
+          "productGroup": "BATTERIES",
+          "submissionRequestId": "00000000-0000-4000-8000-000000000003",
+          "granularity": "item",
+          "batchIdentifier": null,
+          "modelIdentifier": null,
+          "productSubGroup": "EVB",
+          "registrationVersion": 1,
+          "uniqueProductIdentifier": "https://id.tracepass.eu/01/99999999999997/21/6B27A0000001",
+          "uniqueRegistrationIdentifier": "URI-ZGCY-YFQ7-7QJY-6RMV-HTSV-W"
+        }
+      }
+    ]
+  },
+  "taskPending": {
+    "taskType": "DPP_REGISTRATION",
+    "taskId": "00000000-0000-4000-8000-000000000002",
+    "status": "PENDING",
+    "submittedAt": "2026-12-21T11:35:56.672Z",
+    "actor": "service account",
+    "completedAt": null,
+    "correlationId": "00000000-0000-4000-8000-000000000001",
+    "organisationId": "ORG-000000000000",
+    "outcome": null,
+    "specificTaskData": null
+  },
+  "taskCompleted": {
+    "taskType": "DPP_REGISTRATION",
+    "taskId": "00000000-0000-4000-8000-000000000002",
+    "status": "COMPLETED",
+    "submittedAt": "2026-12-21T11:35:56.672Z",
+    "actor": "service account",
+    "completedAt": "2026-12-21T11:35:58.113Z",
+    "correlationId": "00000000-0000-4000-8000-000000000001",
+    "organisationId": "ORG-000000000000",
+    "outcome": {
+      "outcomeMessage": {
+        "code": null,
+        "message": "Processing complete. Outcome: SUCCEEDED. Items: 1 total, 0 rejected."
+      },
+      "outcomeResult": "SUCCEEDED"
+    },
+    "specificTaskData": {
+      "processingInfo": {
+        "compliantItems": 1,
+        "nonCompliantItems": 0,
+        "submittedItems": 1
+      },
+      "productGroup": "BATTERIES",
+      "productSubGroup": "EVB",
+      "submissionRequestId": "00000000-0000-4000-8000-000000000003"
+    }
+  }
+}
