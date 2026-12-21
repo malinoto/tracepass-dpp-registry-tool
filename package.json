@@ -24,7 +24,7 @@
     "format:check": "prettier --check \"**/*.{ts,mjs}\"",
     "check": "npm run lint && npm run format:check && npm run typecheck && npm test && npm run build",
     "prepack": "npm run build",
-    "prepare": "node -e \"import('node:fs').then(({existsSync})=>existsSync('node_modules/@tracepass/code-standard/git-hooks/install.mjs')&&import(process.cwd()+'/node_modules/@tracepass/code-standard/git-hooks/install.mjs'))\""
+    "prepare": "node -e \"import('node:fs').then(({existsSync})=>existsSync('node_modules/@tracepass/code-standard/git-hooks/install.mjs')&&import('./node_modules/@tracepass/code-standard/git-hooks/install.mjs'))\""
   },
   "dependencies": { "zod": "^4.0.0" },
   "devDependencies": {
